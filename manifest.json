@@ -1,1 +1,22 @@
-{"name":"MY DAY","short_name":"MY DAY","start_url":"./index.html","display":"standalone","background_color":"#090b11","theme_color":"#090b11","icons":[]}
+{
+  "name": "MY DAY — Penza",
+  "short_name": "MY DAY",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090c13",
+  "theme_color": "#090c13",
+  "description": "Личный школьный помощник с часами и поиском ближайших остановок.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
