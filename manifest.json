@@ -4,19 +4,11 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090c13",
-  "theme_color": "#090c13",
-  "description": "Личный школьный помощник с часами и поиском ближайших остановок.",
+  "background_color": "#080d1b",
+  "theme_color": "#080d1b",
+  "description": "Личный школьный помощник: расписание, часы и ближайшие остановки.",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }
