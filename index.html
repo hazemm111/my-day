@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MY DAY">
+<link rel="manifest" href="manifest.json">
+<title>MY DAY</title>
+<style>
+:root{color-scheme:dark;--muted:#9ba3b5;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#263148 0,transparent 42%),radial-gradient(ellipse at 100% 55%,#20263a 0,transparent 38%),#090b11;color:#f6f7fb;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 28px)}
+main{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 3px 24px}.brand{font-size:13px;letter-spacing:3px;font-weight:800}.city{font-size:11px;color:var(--muted);letter-spacing:1.6px;margin-top:5px}.pill{border:1px solid var(--line);background:#ffffff0d;padding:8px 12px;border-radius:30px;font-size:11px;color:#cbd5e7;backdrop-filter:blur(20px)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:28px;padding:22px;backdrop-filter:blur(24px);box-shadow:0 18px 55px #0005;margin-bottom:14px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}.clock{font-size:clamp(64px,18vw,92px);font-weight:650;letter-spacing:-5px;line-height:1.12;margin:12px 0 3px;font-variant-numeric:tabular-nums}.date{font-size:14px;color:#c2c8d5;text-transform:capitalize}.divider{height:1px;background:var(--line);margin:20px 0}.countlabel{color:var(--muted);font-size:11px;letter-spacing:1.5px}.count{font-size:27px;font-weight:650;letter-spacing:-1px;margin-top:8px;font-variant-numeric:tabular-nums}.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.row{display:flex;align-items:center;gap:14px}.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:#ffffff12;font-size:21px;flex-shrink:0}.grow{flex:1;min-width:0}.name{font-size:16px;font-weight:650}.detail{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}.distance{font-size:12px;color:#dce4f3;text-align:right}
+.action{display:inline-flex;margin-top:15px;color:#d9e5ff;text-decoration:none;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:9px 13px;background:#ffffff09}
+.settings{display:flex;gap:10px;align-items:center;margin-top:17px}.settings label{font-size:12px;color:var(--muted)}input[type=time]{background:#ffffff12;border:1px solid var(--line);border-radius:12px;color:white;padding:9px;font:inherit}
+.footer{text-align:center;color:#687184;font-size:10px;letter-spacing:1.4px;margin:22px 0 0}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="brand">MY DAY</div><div class="city">PENZA · DAILY DASHBOARD</div></div><div class="pill">● МОЙ ДЕНЬ</div></header>
+<section class="card">
+<div class="eyebrow">ТЕКУЩЕЕ ВРЕМЯ</div>
+<div class="clock" id="clock">--:--</div><div class="date" id="date">Загружаем дату…</div>
+<div class="divider"></div>
+<div class="countlabel">ДО НАЧАЛА УРОКОВ</div><div class="count" id="countdown">--:--:--</div><div class="sub" id="lessonText">Первый урок · 08:30</div>
+<div class="settings"><label for="lessonTime">Начало уроков</label><input id="lessonTime" type="time" value="08:30"></div>
+</section>
+<section class="card">
+<div class="eyebrow">ТРАНСПОРТ</div><div class="row" style="margin-top:16px">
+<div class="ico">🚌</div><div class="grow"><div class="name">Ближайшая остановка</div><div class="detail">Улица Клары Цеткин · Пенза</div></div><div class="distance">Расстояние<br><b>уточняется</b></div></div>
+<a class="action" href="https://yandex.ru/maps/?text=остановка%20улица%20Клары%20Цеткин%20Пенза" target="_blank" rel="noopener">Открыть на карте ↗</a>
+</section>
+<section class="card">
+<div class="eyebrow">МОЯ ТОЧКА</div><div class="row" style="margin-top:15px"><div class="ico">⌖</div><div class="grow"><div class="name">Клары Цеткин, 58</div><div class="detail">Пенза, Россия</div></div></div>
+<a class="action" href="https://yandex.ru/maps/?text=Пенза%2C%20улица%20Клары%20Цеткин%2C%2058" target="_blank" rel="noopener">Показать маршрут ↗</a>
+</section>
+<div class="footer">KEEP YOUR DAY IN CONTROL</div>
+</main>
+<script>
+const clock=document.getElementById('clock'),dateEl=document.getElementById('date'),count=document.getElementById('countdown'),lesson=document.getElementById('lessonTime');
+function tick(){const now=new Date();clock.textContent=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(now);dateEl.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);
+const [h,m]=(lesson.value||'08:30').split(':').map(Number);let target=new Date(now);target.setHours(h,m,0,0);if(target<=now)target.setDate(target.getDate()+1);let ms=target-now;const hh=Math.floor(ms/3600000),mm=Math.floor(ms%3600000/60000),ss=Math.floor(ms%60000/1000);count.textContent=[hh,mm,ss].map(x=>String(x).padStart(2,'0')).join(':');lessonText.textContent=`Первый урок · ${lesson.value||'08:30'}`;}
+lesson.addEventListener('change',tick);tick();setInterval(tick,1000);
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
