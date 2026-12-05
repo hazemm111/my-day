@@ -45,6 +45,23 @@ body{background:radial-gradient(ellipse at 12% 0%,#344b70 0,transparent 36%),rad
 @keyframes panelIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes clockIn{from{opacity:0;transform:translateY(8px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Study hub, themes and accessible responsive controls */
+:root{--accent:#9dc4ff;--panelTint:rgba(255,255,255,.075)}
+body[data-theme="light"]{color:#172033;background:radial-gradient(ellipse at 12% 0%,#dceaff,transparent 42%),linear-gradient(145deg,#f4f7fc,#e8eef8)}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#ffffffed,#f2f6ffdf);border-color:#d6dfed;box-shadow:0 18px 45px #52627a20}
+body[data-theme="light"] .name,body[data-theme="light"] .stop-title,body[data-theme="light"] .field label{color:#172033}
+body[data-theme="light"] .small,body[data-theme="light"] .muted,body[data-theme="light"] .eyebrow,body[data-theme="light"] .date{color:#64748b}
+body[data-theme="light"] .btn,body[data-theme="light"] input,body[data-theme="light"] textarea,body[data-theme="light"] select{color:#172033;background:#e8eef8;border-color:#cbd5e1}
+body[data-theme="light"] .nav{background:#ffffffdf;border-color:#d6dfed}body[data-theme="light"] .nav button{color:#64748b}body[data-theme="light"] .nav button.on{color:#172033;background:#dce7f7}
+body[data-theme="ocean"]{background:radial-gradient(ellipse at 10% 0%,#075985,transparent 42%),radial-gradient(ellipse at 100% 30%,#064e5b,transparent 36%),#041923}
+body[data-theme="violet"]{background:radial-gradient(ellipse at 10% 0%,#55318a,transparent 42%),radial-gradient(ellipse at 100% 30%,#31205d,transparent 36%),#100b20}
+.study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.study-grid .field{display:block;margin:0}.study-grid label{display:block;margin:0 0 6px;font-size:11px;color:var(--muted)}
+.study-input,.study-select,.study-area{width:100%;min-width:0;background:#ffffff12;color:inherit;border:1px solid var(--line);border-radius:13px;padding:12px;font:13px inherit;outline:none}.study-input:focus,.study-select:focus,.study-area:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8eb8ff20}.study-select option{color:#172033}
+.theme-choice{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.theme-choice button{flex:1;min-width:90px}.theme-choice button.selected{outline:2px solid var(--accent);outline-offset:2px}
+.study-result{border:1px solid var(--line);border-radius:16px;background:#ffffff09;padding:14px;margin-top:10px;line-height:1.55;font-size:12px}.study-result h3{font-size:14px;margin:0 0 8px}.study-result p{margin:6px 0}.study-result ul{padding-left:18px;margin:7px 0}.study-result a{color:var(--accent)}
+@media(max-width:420px){.study-grid{grid-template-columns:1fr}.nav button{font-size:10px;padding:10px 4px}.card{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -100,6 +117,25 @@ body{background:radial-gradient(ellipse at 12% 0%,#344b70 0,transparent 36%),rad
  <div class="actions"><button class="btn primary" id="refreshStops">Обновить геолокацию</button></div></div>
 </section>
 
+
+<section id="studyPanel" class="panel">
+ <div class="card"><div class="eyebrow">MY DAY · STUDY HUB</div><div class="name" style="margin-top:8px">ГДЗ — поиск решений</div><div class="small">Укажи класс, предмет, автора и номер задания. Поиск откроет подходящие учебные материалы в интернете — сверяй решение с условием.</div>
+  <div class="study-grid" style="margin-top:14px">
+   <div class="field"><label for="gClass">Класс</label><select class="study-select" id="gClass"><option>5</option><option>6</option><option>7</option><option>8</option><option selected>9</option><option>10</option><option>11</option></select></div>
+   <div class="field"><label for="gSubject">Предмет</label><select class="study-select" id="gSubject"><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Литература</option><option>История</option><option>Обществознание</option><option>Физика</option><option>Химия</option><option>Биология</option><option>География</option><option>Английский язык</option><option>Информатика</option></select></div>
+   <div class="field"><label for="gAuthor">Автор / учебник</label><input class="study-input" id="gAuthor" placeholder="Например, Мерзляк"></div>
+   <div class="field"><label for="gNumber">Номер задания</label><input class="study-input" id="gNumber" placeholder="Например, 312"></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="gSearch">⌕ Найти ГДЗ</button></div><div id="gResult" class="study-result" hidden></div>
+ </div>
+ <div class="card"><div class="eyebrow">КОРОТКО И ПО ДЕЛУ</div><div class="name" style="margin-top:8px">Конспекты по темам</div><div class="small">Создай краткую основу конспекта и найди дополнительные объяснения по теме.</div>
+  <div class="study-grid" style="margin-top:14px"><div class="field"><label for="nSubject">Предмет</label><select class="study-select" id="nSubject"><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>История</option><option>Обществознание</option><option>Физика</option><option>Химия</option><option>Биология</option><option>География</option><option>Литература</option><option>Английский язык</option><option>Информатика</option></select></div><div class="field"><label for="nTopic">Тема</label><input class="study-input" id="nTopic" placeholder="Например, квадратные уравнения"></div></div>
+  <div class="actions"><button class="btn primary" id="makeNote">Создать основу конспекта</button><button class="btn" id="webNote">Искать в интернете ↗</button></div><div id="noteResult" class="study-result" hidden></div>
+  <div class="field" style="display:block"><label for="savedNotes">Мои сохранённые конспекты</label><textarea class="study-area" id="savedNotes" rows="5" placeholder="Здесь появятся сохранённые конспекты"></textarea></div><div class="actions"><button class="btn" id="saveNote">Сохранить конспект</button></div>
+ </div>
+ <div class="card"><div class="eyebrow">ПОИСК МАТЕРИАЛОВ</div><div class="name" style="margin-top:8px">Учебный интернет-поиск</div><input class="study-input" id="materialQuery" style="margin-top:12px" placeholder="Тема, параграф, формула или вопрос"><div class="actions"><button class="btn primary" id="materialSearch">Искать в интернете ↗</button></div></div>
+</section>
+
 <section id="settingsPanel" class="panel">
  <div class="card"><div class="eyebrow">НАСТРОЙКИ ДНЯ</div><div class="name" style="margin-top:8px">Школьный режим</div>
   <div class="field"><label for="lessonTime">Начало первого урока</label><input id="lessonTime" type="time" value="08:30"></div>
@@ -110,10 +146,12 @@ body{background:radial-gradient(ellipse at 12% 0%,#344b70 0,transparent 36%),rad
   <div class="actions"><button class="btn" id="telegramOpen">Открыть Telegram ↗</button><button class="btn" id="schoolMap">Маршрут до школы ↗</button></div>
   <div class="status">Время выхода рассчитывается ориентировочно: пешее время до остановки плюс запас до начала уроков. Расписание автобусов в реальном времени не подключено.</div>
  </div>
+
+ <div class="card"><div class="eyebrow">ВНЕШНИЙ ВИД</div><div class="name" style="margin-top:8px">Тема оформления</div><div class="small">Выбор сохраняется автоматически на этом устройстве.</div><div class="theme-choice"><button class="btn" data-theme-choice="dark">🌑 Dark</button><button class="btn" data-theme-choice="light">☀️ Light</button><button class="btn" data-theme-choice="ocean">🌊 Ocean</button><button class="btn" data-theme-choice="violet">💜 Violet</button></div></div>
  <div class="card"><div class="eyebrow">КОНФИДЕНЦИАЛЬНОСТЬ</div><div class="small">Приложение не сохраняет точные координаты на сервере. Текущая геопозиция передаётся сервису OpenStreetMap для поиска ближайших остановок; приложение не сохраняет её. Настройки уроков хранятся на этом устройстве.</div><div class="actions"><button class="btn" id="clearBtn">Сбросить настройки</button></div></div>
 </section>
 
-<nav class="nav"><button class="on" data-tab="home">⌂ Домой</button><button data-tab="schedule">▦ Уроки</button><button data-tab="homework">✓ Задачи</button><button data-tab="stops">◎ Транспорт</button><button data-tab="settings">⚙</button></nav>
+<nav class="nav"><button class="on" data-tab="home">⌂ Домой</button><button data-tab="schedule">▦ Уроки</button><button data-tab="homework">✓ Задачи</button><button data-tab="study">📚 Учёба</button><button data-tab="stops">◎ Транспорт</button><button data-tab="settings">⚙</button></nav>
 <div class="footer">YOUR DAY · YOUR PACE</div>
 </main>
 <script>
@@ -213,7 +251,7 @@ drawSchedule();drawHomework();refreshDashboard();setInterval(updateSchoolState,1
 
 
 // Резервное копирование: экспорт и безопасный импорт пользовательских данных.
-const DATA_KEYS=['myday-settings','myday-breaks','myday-homework','myday-note','myday-school-address','myday-telegram'];
+const DATA_KEYS=['myday-settings','myday-breaks','myday-homework','myday-note','myday-school-address','myday-telegram','myday-theme','myday-study-notes','myday-last-gdz'];
 function showSaved(message='● Автосохранение включено'){
  const el=$('saveStatus'); if(el) el.textContent=message;
 }
@@ -252,6 +290,23 @@ $('importFile').addEventListener('change',async e=>{
 });
 window.addEventListener('storage',()=>showSaved('Данные обновлены в другой вкладке'));
 window.addEventListener('beforeunload',()=>{try{localStorage.setItem('myday-last-open',new Date().toISOString());}catch{}});
+
+
+// Учебный центр: поиск по параметрам, конспекты и сохранение выбранной темы.
+const THEME_KEY='myday-theme';
+function applyTheme(name){if(!['dark','light','ocean','violet'].includes(name))name='dark';document.body.dataset.theme=name;localStorage.setItem(THEME_KEY,name);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===name));}
+applyTheme(localStorage.getItem(THEME_KEY)||'dark');
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
+const safeText=v=>String(v||'').trim();
+function openSearch(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');}
+$('gSearch').addEventListener('click',()=>{let c=$('gClass').value,sub=$('gSubject').value,a=safeText($('gAuthor').value),n=safeText($('gNumber').value);if(!n){$('gNumber').focus();alert('Введи номер задания.');return;}let q=['ГДЗ',c+' класс',sub,a,n?'номер '+n:''].filter(Boolean).join(' ');$('gResult').hidden=false;$('gResult').innerHTML='<h3>Поиск подготовлен</h3><p>'+escapeHtml(q)+'</p><p>Открой результаты и проверь, что автор и номер упражнения совпадают с твоим учебником.</p><button class="btn primary" id="openGdzResult">Открыть результаты ↗</button>';$('openGdzResult').onclick=()=>openSearch(q);localStorage.setItem('myday-last-gdz',JSON.stringify({c,sub,a,n}));});
+function noteTemplate(subject,topic){return 'КОНСПЕКТ: '+topic+'\nПредмет: '+subject+'\n\n1. Определение\nЗапиши основное понятие темы своими словами.\n\n2. Главное\n• Выпиши 3–5 ключевых фактов или правил.\n• Отметь важные термины и формулы.\n• Добавь один короткий пример.\n\n3. Что запомнить\nСформулируй главную мысль темы в 1–2 предложениях.\n\n4. Самопроверка\nСоставь 2 вопроса по теме и ответь на них без учебника.\n\nМатериал-шаблон: дополни проверенными фактами из учебника.';}
+$('makeNote').addEventListener('click',()=>{let subject=$('nSubject').value,topic=safeText($('nTopic').value);if(!topic){$('nTopic').focus();alert('Напиши тему конспекта.');return;}let value=noteTemplate(subject,topic);$('noteResult').hidden=false;$('noteResult').innerHTML='<h3>'+escapeHtml(topic)+'</h3><p>Основа конспекта создана. Заполни определения, факты и примеры по своему учебнику.</p><pre style="white-space:pre-wrap;font:12px/1.6 inherit">'+escapeHtml(value)+'</pre><button class="btn" id="copyNote">Копировать текст</button>';$('copyNote').onclick=()=>navigator.clipboard?.writeText(value).then(()=>showSaved('✓ Конспект скопирован')).catch(()=>showSaved('Выдели текст и скопируй вручную'));$('savedNotes').value=value;});
+$('saveNote').addEventListener('click',()=>{localStorage.setItem('myday-study-notes',$('savedNotes').value);showSaved('✓ Конспекты сохранены');});
+$('savedNotes').value=localStorage.getItem('myday-study-notes')||'';
+$('webNote').addEventListener('click',()=>{let topic=safeText($('nTopic').value);if(!topic){alert('Сначала введи тему.');return;}openSearch($('nSubject').value+' '+topic+' конспект объяснение');});
+$('materialSearch').addEventListener('click',()=>{let q=safeText($('materialQuery').value);if(!q){$('materialQuery').focus();return;}openSearch(q+' учебный материал объяснение');});
+$('materialQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('materialSearch').click();});
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
