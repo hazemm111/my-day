@@ -143,10 +143,9 @@ body[data-theme="violet"]{background:radial-gradient(ellipse at 10% 0%,#55318a,t
  </div>
  <div class="card">
   <div class="eyebrow">AI CONNECTION</div><div class="name" style="margin-top:8px">Подключение ИИ</div>
-  <div class="small">Для настоящих решений нужен доступ к модели ИИ. Подключение настраивается один раз; если ключа нет, попроси родителя или опекуна помочь с настройкой. Не вставляй чужие или публичные ключи.</div>
-  <div class="field" style="display:block"><label for="aiKey">Ключ API (не показывается на экране)</label><input class="study-input" id="aiKey" type="password" autocomplete="off" placeholder="Вставь ключ, полученный с помощью взрослого"></div>
-  <div class="actions"><button class="btn primary" id="saveAiKey">Подключить ИИ</button><button class="btn" id="testAi">Проверить</button><button class="btn" id="forgetAiKey">Отключить</button></div>
-  <div id="aiStatus" class="status">ИИ пока не подключён. Ключ хранится только в памяти текущей вкладки и не попадает в резервную копию.</div>
+  <div class="small">MY DAY отправляет задания на защищённую серверную функцию. API-ключ хранится только в переменных окружения Vercel и не показывается в браузере.</div>
+  <div class="actions"><button class="btn primary" id="testAi">Проверить соединение</button></div>
+  <div id="aiStatus" class="status">Ожидает настройки GEMINI_API_KEY в Vercel.</div>
  </div>
 </section>
 <section id="settingsPanel" class="panel">
@@ -311,24 +310,15 @@ function applyTheme(name){if(!['dark','light','ocean','violet'].includes(name))n
 applyTheme(localStorage.getItem(THEME_KEY)||'dark');
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
 const safeText=v=>String(v||'').trim();
-const AI_MODEL='gemini-3.8-flash';
-const aiKeyInput=$('aiKey'), aiStatus=$('aiStatus');
-function currentKey(){return sessionStorage.getItem('myday-ai-key')||'';}
+const aiStatus=$('aiStatus');
 function setAIStatus(msg,kind=''){aiStatus.className='status'+(kind?' '+kind:'');aiStatus.textContent=msg;}
-if(currentKey()){aiKeyInput.value=currentKey();setAIStatus('ИИ подключён в этой вкладке. Можно решать задания и создавать конспекты.','good');}
-$('saveAiKey').addEventListener('click',()=>{const key=safeText(aiKeyInput.value);if(!key){setAIStatus('Сначала вставь API-ключ.');return;}sessionStorage.setItem('myday-ai-key',key);aiKeyInput.value=key;setAIStatus('Ключ принят. Нажми «Проверить», чтобы проверить соединение.','good');});
-$('forgetAiKey').addEventListener('click',()=>{sessionStorage.removeItem('myday-ai-key');aiKeyInput.value='';setAIStatus('Ключ удалён из текущей вкладки.');});
 async function askAI(prompt,{search=false}={}){
- const key=currentKey();if(!key)throw new Error('ИИ не подключён. Добавь API-ключ в блоке «Подключение ИИ».');
- const body={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.25,maxOutputTokens:5000}};
- if(search)body.tools=[{google_search:{}}];
- const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+AI_MODEL+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+ const response=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,search})});
  let data={};try{data=await response.json();}catch{}
- if(!response.ok){const msg=data?.error?.message||('Ошибка API: '+response.status);throw new Error(msg);}
- const text=(data.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('\n').trim();
- if(!text)throw new Error('Модель вернула пустой ответ. Попробуй ещё раз или проверь ключ.');
- const sources=(data.candidates?.[0]?.groundingMetadata?.groundingChunks||[]).map(x=>x.web).filter(x=>x?.uri);
- return {text,sources};
+ if(!response.ok)throw new Error(data?.error||('Ошибка сервера: '+response.status));
+ const text=safeText(data.text);
+ if(!text)throw new Error('Сервер вернул пустой ответ. Попробуй ещё раз.');
+ return {text,sources:Array.isArray(data.sources)?data.sources:[]};
 }
 function showStudyResult(el,title,result){
  el.hidden=false;let html='<h3>'+escapeHtml(title)+'</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;margin:8px 0">'+escapeHtml(result.text)+'</pre>';
@@ -366,7 +356,7 @@ function renderNotesLibrary(){const notes=getNotes();$('notesLibrary').innerHTML
 $('notesLibrary').addEventListener('click',e=>{const load=e.target.closest('[data-load-note]'),del=e.target.closest('[data-delete-note]');if(load){const n=getNotes()[Number(load.dataset.loadNote)];if(n){$('savedNotes').value=n.text;$('noteResult').hidden=false;showStudyResult($('noteResult'),n.title,{text:n.text});}}if(del){const notes=getNotes();notes.splice(Number(del.dataset.deleteNote),1);localStorage.setItem('myday-notes-library',JSON.stringify(notes));renderNotesLibrary();}});
 $('saveNote').addEventListener('click',()=>{const value=safeText($('savedNotes').value);if(!value){setAIStatus('Сначала создай или введи конспект.');return;}const notes=getNotes();notes.unshift({title:$('nTopic').value.trim()||'Мой конспект',text:value,at:new Date().toISOString()});localStorage.setItem('myday-notes-library',JSON.stringify(notes.slice(0,40)));localStorage.setItem('myday-study-notes',value);renderNotesLibrary();showSaved('✓ Конспект сохранён в приложении');});
 $('copySavedNote').addEventListener('click',async()=>{const value=$('savedNotes').value;if(!value)return;try{await navigator.clipboard.writeText(value);showSaved('✓ Скопировано');}catch{showSaved('Не удалось скопировать: выдели текст вручную');}});
-$('testAi').addEventListener('click',async()=>{const b=$('testAi');setBusy(b,true,'Проверяю…');setAIStatus('Отправляю тестовый запрос…');try{const r=await askAI('Ответь одним коротким предложением: соединение работает.');setAIStatus('✓ ИИ работает. Ответ: '+r.text,'good');}catch(e){setAIStatus('Ошибка подключения: '+e.message,'warn');}finally{setBusy(b,false);}});
+$('testAi').addEventListener('click',async()=>{const b=$('testAi');setBusy(b,true,'Проверяю…');setAIStatus('Отправляю тестовый запрос на сервер…');try{const r=await askAI('Ответь одним коротким предложением: соединение работает.');setAIStatus('✓ ИИ работает. Ответ: '+r.text,'good');}catch(e){setAIStatus('Ошибка подключения: '+e.message,'warn');}finally{setBusy(b,false);}});
 $('savedNotes').value=localStorage.getItem('myday-study-notes')||'';renderNotesLibrary();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
