@@ -119,23 +119,36 @@ body[data-theme="violet"]{background:radial-gradient(ellipse at 10% 0%,#55318a,t
 
 
 <section id="studyPanel" class="panel">
- <div class="card"><div class="eyebrow">MY DAY · STUDY HUB</div><div class="name" style="margin-top:8px">ГДЗ — поиск решений</div><div class="small">Укажи класс, предмет, автора и номер задания. Поиск откроет подходящие учебные материалы в интернете — сверяй решение с условием.</div>
+ <div class="card">
+  <div class="eyebrow">MY DAY · AI STUDY</div><div class="name" style="margin-top:8px">Решение задания</div>
+  <div class="small">Вставь условие или укажи автора учебника и номер упражнения — ИИ попробует найти точное задание и покажет решение прямо здесь.</div>
   <div class="study-grid" style="margin-top:14px">
    <div class="field"><label for="gClass">Класс</label><select class="study-select" id="gClass"><option>5</option><option>6</option><option>7</option><option>8</option><option selected>9</option><option>10</option><option>11</option></select></div>
    <div class="field"><label for="gSubject">Предмет</label><select class="study-select" id="gSubject"><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Литература</option><option>История</option><option>Обществознание</option><option>Физика</option><option>Химия</option><option>Биология</option><option>География</option><option>Английский язык</option><option>Информатика</option></select></div>
    <div class="field"><label for="gAuthor">Автор / учебник</label><input class="study-input" id="gAuthor" placeholder="Например, Мерзляк"></div>
    <div class="field"><label for="gNumber">Номер задания</label><input class="study-input" id="gNumber" placeholder="Например, 312"></div>
   </div>
-  <div class="actions"><button class="btn primary" id="gSearch">⌕ Найти ГДЗ</button></div><div id="gResult" class="study-result" hidden></div>
+  <div class="field" style="display:block"><label for="gTask">Условие задания</label><textarea class="study-area" id="gTask" rows="5" placeholder="Вставь сюда текст задания полностью…"></textarea></div>
+  <div class="actions"><button class="btn primary" id="gSearch">✦ Решить в приложении</button><button class="btn" id="clearTask">Очистить</button></div>
+  <div id="gResult" class="study-result" hidden aria-live="polite"></div>
  </div>
- <div class="card"><div class="eyebrow">КОРОТКО И ПО ДЕЛУ</div><div class="name" style="margin-top:8px">Конспекты по темам</div><div class="small">Создай краткую основу конспекта и найди дополнительные объяснения по теме.</div>
+ <div class="card">
+  <div class="eyebrow">SMART NOTES</div><div class="name" style="margin-top:8px">Конспект по теме</div>
+  <div class="small">Создаёт полноценный конспект: определения, правила, даты или формулы, примеры и вопросы для повторения.</div>
   <div class="study-grid" style="margin-top:14px"><div class="field"><label for="nSubject">Предмет</label><select class="study-select" id="nSubject"><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>История</option><option>Обществознание</option><option>Физика</option><option>Химия</option><option>Биология</option><option>География</option><option>Литература</option><option>Английский язык</option><option>Информатика</option></select></div><div class="field"><label for="nTopic">Тема</label><input class="study-input" id="nTopic" placeholder="Например, квадратные уравнения"></div></div>
-  <div class="actions"><button class="btn primary" id="makeNote">Создать основу конспекта</button><button class="btn" id="webNote">Искать в интернете ↗</button></div><div id="noteResult" class="study-result" hidden></div>
-  <div class="field" style="display:block"><label for="savedNotes">Мои сохранённые конспекты</label><textarea class="study-area" id="savedNotes" rows="5" placeholder="Здесь появятся сохранённые конспекты"></textarea></div><div class="actions"><button class="btn" id="saveNote">Сохранить конспект</button></div>
+  <div class="actions"><button class="btn primary" id="makeNote">✦ Создать конспект</button><button class="btn" id="webNote">С источниками</button></div><div id="noteResult" class="study-result" hidden aria-live="polite"></div>
+  <div class="field" style="display:block"><label for="savedNotes">Текст конспекта (можно редактировать)</label><textarea class="study-area" id="savedNotes" rows="7" placeholder="Готовый конспект появится здесь"></textarea></div>
+  <div class="actions"><button class="btn" id="saveNote">Сохранить</button><button class="btn" id="copySavedNote">Копировать</button></div>
+  <div id="notesLibrary" class="study-result"></div>
  </div>
- <div class="card"><div class="eyebrow">ПОИСК МАТЕРИАЛОВ</div><div class="name" style="margin-top:8px">Учебный интернет-поиск</div><input class="study-input" id="materialQuery" style="margin-top:12px" placeholder="Тема, параграф, формула или вопрос"><div class="actions"><button class="btn primary" id="materialSearch">Искать в интернете ↗</button></div></div>
+ <div class="card">
+  <div class="eyebrow">AI CONNECTION</div><div class="name" style="margin-top:8px">Подключение ИИ</div>
+  <div class="small">Для настоящих решений нужен доступ к модели ИИ. Подключение настраивается один раз; если ключа нет, попроси родителя или опекуна помочь с настройкой. Не вставляй чужие или публичные ключи.</div>
+  <div class="field" style="display:block"><label for="aiKey">Ключ API (не показывается на экране)</label><input class="study-input" id="aiKey" type="password" autocomplete="off" placeholder="Вставь ключ, полученный с помощью взрослого"></div>
+  <div class="actions"><button class="btn primary" id="saveAiKey">Подключить ИИ</button><button class="btn" id="testAi">Проверить</button><button class="btn" id="forgetAiKey">Отключить</button></div>
+  <div id="aiStatus" class="status">ИИ пока не подключён. Ключ хранится только в памяти текущей вкладки и не попадает в резервную копию.</div>
+ </div>
 </section>
-
 <section id="settingsPanel" class="panel">
  <div class="card"><div class="eyebrow">НАСТРОЙКИ ДНЯ</div><div class="name" style="margin-top:8px">Школьный режим</div>
   <div class="field"><label for="lessonTime">Начало первого урока</label><input id="lessonTime" type="time" value="08:30"></div>
@@ -251,7 +264,7 @@ drawSchedule();drawHomework();refreshDashboard();setInterval(updateSchoolState,1
 
 
 // Резервное копирование: экспорт и безопасный импорт пользовательских данных.
-const DATA_KEYS=['myday-settings','myday-breaks','myday-homework','myday-note','myday-school-address','myday-telegram','myday-theme','myday-study-notes','myday-last-gdz'];
+const DATA_KEYS=['myday-settings','myday-breaks','myday-homework','myday-note','myday-school-address','myday-telegram','myday-theme','myday-study-notes','myday-last-gdz','myday-notes-library'];
 function showSaved(message='● Автосохранение включено'){
  const el=$('saveStatus'); if(el) el.textContent=message;
 }
@@ -292,22 +305,69 @@ window.addEventListener('storage',()=>showSaved('Данные обновлены
 window.addEventListener('beforeunload',()=>{try{localStorage.setItem('myday-last-open',new Date().toISOString());}catch{}});
 
 
-// Учебный центр: поиск по параметрам, конспекты и сохранение выбранной темы.
+// Учебный центр: реальные ответы ИИ отображаются и сохраняются внутри приложения.
 const THEME_KEY='myday-theme';
 function applyTheme(name){if(!['dark','light','ocean','violet'].includes(name))name='dark';document.body.dataset.theme=name;localStorage.setItem(THEME_KEY,name);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===name));}
 applyTheme(localStorage.getItem(THEME_KEY)||'dark');
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
 const safeText=v=>String(v||'').trim();
-function openSearch(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');}
-$('gSearch').addEventListener('click',()=>{let c=$('gClass').value,sub=$('gSubject').value,a=safeText($('gAuthor').value),n=safeText($('gNumber').value);if(!n){$('gNumber').focus();alert('Введи номер задания.');return;}let q=['ГДЗ',c+' класс',sub,a,n?'номер '+n:''].filter(Boolean).join(' ');$('gResult').hidden=false;$('gResult').innerHTML='<h3>Поиск подготовлен</h3><p>'+escapeHtml(q)+'</p><p>Открой результаты и проверь, что автор и номер упражнения совпадают с твоим учебником.</p><button class="btn primary" id="openGdzResult">Открыть результаты ↗</button>';$('openGdzResult').onclick=()=>openSearch(q);localStorage.setItem('myday-last-gdz',JSON.stringify({c,sub,a,n}));});
-function noteTemplate(subject,topic){return 'КОНСПЕКТ: '+topic+'\nПредмет: '+subject+'\n\n1. Определение\nЗапиши основное понятие темы своими словами.\n\n2. Главное\n• Выпиши 3–5 ключевых фактов или правил.\n• Отметь важные термины и формулы.\n• Добавь один короткий пример.\n\n3. Что запомнить\nСформулируй главную мысль темы в 1–2 предложениях.\n\n4. Самопроверка\nСоставь 2 вопроса по теме и ответь на них без учебника.\n\nМатериал-шаблон: дополни проверенными фактами из учебника.';}
-$('makeNote').addEventListener('click',()=>{let subject=$('nSubject').value,topic=safeText($('nTopic').value);if(!topic){$('nTopic').focus();alert('Напиши тему конспекта.');return;}let value=noteTemplate(subject,topic);$('noteResult').hidden=false;$('noteResult').innerHTML='<h3>'+escapeHtml(topic)+'</h3><p>Основа конспекта создана. Заполни определения, факты и примеры по своему учебнику.</p><pre style="white-space:pre-wrap;font:12px/1.6 inherit">'+escapeHtml(value)+'</pre><button class="btn" id="copyNote">Копировать текст</button>';$('copyNote').onclick=()=>navigator.clipboard?.writeText(value).then(()=>showSaved('✓ Конспект скопирован')).catch(()=>showSaved('Выдели текст и скопируй вручную'));$('savedNotes').value=value;});
-$('saveNote').addEventListener('click',()=>{localStorage.setItem('myday-study-notes',$('savedNotes').value);showSaved('✓ Конспекты сохранены');});
-$('savedNotes').value=localStorage.getItem('myday-study-notes')||'';
-$('webNote').addEventListener('click',()=>{let topic=safeText($('nTopic').value);if(!topic){alert('Сначала введи тему.');return;}openSearch($('nSubject').value+' '+topic+' конспект объяснение');});
-$('materialSearch').addEventListener('click',()=>{let q=safeText($('materialQuery').value);if(!q){$('materialQuery').focus();return;}openSearch(q+' учебный материал объяснение');});
-$('materialQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('materialSearch').click();});
-
+const AI_MODEL='gemini-3.8-flash';
+const aiKeyInput=$('aiKey'), aiStatus=$('aiStatus');
+function currentKey(){return sessionStorage.getItem('myday-ai-key')||'';}
+function setAIStatus(msg,kind=''){aiStatus.className='status'+(kind?' '+kind:'');aiStatus.textContent=msg;}
+if(currentKey()){aiKeyInput.value=currentKey();setAIStatus('ИИ подключён в этой вкладке. Можно решать задания и создавать конспекты.','good');}
+$('saveAiKey').addEventListener('click',()=>{const key=safeText(aiKeyInput.value);if(!key){setAIStatus('Сначала вставь API-ключ.');return;}sessionStorage.setItem('myday-ai-key',key);aiKeyInput.value=key;setAIStatus('Ключ принят. Нажми «Проверить», чтобы проверить соединение.','good');});
+$('forgetAiKey').addEventListener('click',()=>{sessionStorage.removeItem('myday-ai-key');aiKeyInput.value='';setAIStatus('Ключ удалён из текущей вкладки.');});
+async function askAI(prompt,{search=false}={}){
+ const key=currentKey();if(!key)throw new Error('ИИ не подключён. Добавь API-ключ в блоке «Подключение ИИ».');
+ const body={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.25,maxOutputTokens:5000}};
+ if(search)body.tools=[{google_search:{}}];
+ const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+AI_MODEL+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+ let data={};try{data=await response.json();}catch{}
+ if(!response.ok){const msg=data?.error?.message||('Ошибка API: '+response.status);throw new Error(msg);}
+ const text=(data.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('\n').trim();
+ if(!text)throw new Error('Модель вернула пустой ответ. Попробуй ещё раз или проверь ключ.');
+ const sources=(data.candidates?.[0]?.groundingMetadata?.groundingChunks||[]).map(x=>x.web).filter(x=>x?.uri);
+ return {text,sources};
+}
+function showStudyResult(el,title,result){
+ el.hidden=false;let html='<h3>'+escapeHtml(title)+'</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;margin:8px 0">'+escapeHtml(result.text)+'</pre>';
+ if(result.sources?.length){html+='<div class="sep"></div><b>Источники</b><ul>'+result.sources.map(x=>'<li><a href="'+escapeHtml(x.uri)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title||x.uri)+'</a></li>').join('')+'</ul>';}
+ el.innerHTML=html;
+}
+function setBusy(button,busy,label){if(busy){button.dataset.oldLabel=button.textContent;button.textContent=label;button.disabled=true;}else{button.textContent=button.dataset.oldLabel||button.textContent;button.disabled=false;}}
+$('gSearch').addEventListener('click',async()=>{
+ const button=$('gSearch'),cls=$('gClass').value,subject=$('gSubject').value,author=safeText($('gAuthor').value),number=safeText($('gNumber').value),task=safeText($('gTask').value);
+ if(!task&&!number){$('gTask').focus();$('gResult').hidden=false;$('gResult').innerHTML='<p><b>Добавь условие или номер упражнения.</b> Если вводишь только номер, обязательно укажи автора/учебник — ИИ попробует найти именно это упражнение в интернете.</p>';return;}
+ if(!task&&!author){$('gAuthor').focus();$('gResult').hidden=false;$('gResult').innerHTML='<p><b>Укажи автора или название учебника.</b> Без этого нельзя понять, какое упражнение искать по номеру.</p>';return;}
+ const lookup=!task;setBusy(button,true,lookup?'Ищу и решаю…':'Решаю…');$('gResult').hidden=false;$('gResult').textContent=lookup?'Ищу точное упражнение в учебнике…':'ИИ анализирует условие и готовит решение по шагам…';
+ try{
+  const prompt=lookup?`Найди в интернете точное задание из учебника: ${cls} класс, предмет ${subject}, автор/учебник «${author}», номер упражнения ${number}. Используй поиск Google. Сначала проверь, что найденная страница действительно совпадает по классу, предмету, автору и номеру. Если не можешь подтвердить точное совпадение, не угадывай — попроси пользователя прислать условие. Если совпадение подтверждено, кратко восстанови условие и реши его на русском для школьной тетради: ход решения по шагам, правило/формулы, итоговый ответ. Не копируй большие фрагменты сайта.`:`Ты — аккуратный помощник школьника. Реши задание на русском языке, ориентируйся на уровень ${cls} класса. Предмет: ${subject}. Учебник/автор: ${author||'не указан'}. Номер: ${number||'не указан'}.\n\nУСЛОВИЕ:\n${task}\n\nОформи ответ прямо для школьной тетради: 1) кратко «Дано» или что требуется, если уместно; 2) решение по шагам с объяснением каждого перехода; 3) используемые правила/формулы; 4) итоговый ответ. Для русского/английского языка объясни правило и покажи разбор. Для истории/биологии и других теоретических предметов дай точный структурированный ответ с ключевыми фактами. Не выдумывай данные, которых нет в условии. Если условие неполное или неоднозначное — сначала укажи, чего не хватает, не угадывай.`;
+  const result=await askAI(prompt,{search:lookup});showStudyResult($('gResult'),'Решение задания',result);
+  localStorage.setItem('myday-last-gdz',JSON.stringify({cls,subject,author,number,task,answer:result.text,at:new Date().toISOString()}));
+ }catch(e){$('gResult').innerHTML='<h3>Не удалось получить решение</h3><p>'+escapeHtml(e.message)+'</p><p>Проверь подключение к интернету и настройки ИИ. Если ключ новый, нажми «Проверить».</p>';}
+ finally{setBusy(button,false);}
+});
+$('clearTask').addEventListener('click',()=>{$('gTask').value='';$('gResult').hidden=true;});
+async function createNote(withSearch=false){
+ const button=withSearch?$('webNote'):$('makeNote'),subject=$('nSubject').value,topic=safeText($('nTopic').value);
+ if(!topic){$('nTopic').focus();return;}
+ setBusy(button,true,'Создаю…');$('noteResult').hidden=false;$('noteResult').textContent='Готовлю конспект…';
+ try{
+  const prompt=`Составь качественный, понятный конспект для ученика 9 класса по предмету «${subject}» на тему «${topic}». Пиши по-русски, без воды и без выдуманных фактов. Структура: заголовок; краткое объяснение темы; основные определения и термины; правила/формулы/даты (что применимо); 1–2 разобранных примера; что обязательно запомнить; 3 вопроса для самопроверки с краткими ответами. Объём — достаточный, чтобы понять тему и пересказать её, но без лишних повторов. ${withSearch?'Используй поиск Google для проверки актуальных и достоверных фактов. В конце укажи источники.':''}`;
+  const result=await askAI(prompt,{search:withSearch});showStudyResult($('noteResult'),'Конспект: '+topic,result);$('savedNotes').value=result.text;
+  localStorage.setItem('myday-study-notes',result.text);renderNotesLibrary();
+ }catch(e){$('noteResult').innerHTML='<h3>Не удалось создать конспект</h3><p>'+escapeHtml(e.message)+'</p>';}
+ finally{setBusy(button,false);}
+}
+$('makeNote').addEventListener('click',()=>createNote(false));$('webNote').addEventListener('click',()=>createNote(true));
+function getNotes(){try{return JSON.parse(localStorage.getItem('myday-notes-library')||'[]');}catch{return [];}}
+function renderNotesLibrary(){const notes=getNotes();$('notesLibrary').innerHTML=notes.length?'<h3>Сохранённые конспекты</h3>'+notes.map((n,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><button class="btn" data-load-note="'+i+'" style="flex:1;justify-content:flex-start">'+escapeHtml(n.title)+'</button><button class="btn" data-delete-note="'+i+'" aria-label="Удалить">✕</button></div>').join(''):'<p>Пока нет сохранённых конспектов.</p>';}
+$('notesLibrary').addEventListener('click',e=>{const load=e.target.closest('[data-load-note]'),del=e.target.closest('[data-delete-note]');if(load){const n=getNotes()[Number(load.dataset.loadNote)];if(n){$('savedNotes').value=n.text;$('noteResult').hidden=false;showStudyResult($('noteResult'),n.title,{text:n.text});}}if(del){const notes=getNotes();notes.splice(Number(del.dataset.deleteNote),1);localStorage.setItem('myday-notes-library',JSON.stringify(notes));renderNotesLibrary();}});
+$('saveNote').addEventListener('click',()=>{const value=safeText($('savedNotes').value);if(!value){setAIStatus('Сначала создай или введи конспект.');return;}const notes=getNotes();notes.unshift({title:$('nTopic').value.trim()||'Мой конспект',text:value,at:new Date().toISOString()});localStorage.setItem('myday-notes-library',JSON.stringify(notes.slice(0,40)));localStorage.setItem('myday-study-notes',value);renderNotesLibrary();showSaved('✓ Конспект сохранён в приложении');});
+$('copySavedNote').addEventListener('click',async()=>{const value=$('savedNotes').value;if(!value)return;try{await navigator.clipboard.writeText(value);showSaved('✓ Скопировано');}catch{showSaved('Не удалось скопировать: выдели текст вручную');}});
+$('testAi').addEventListener('click',async()=>{const b=$('testAi');setBusy(b,true,'Проверяю…');setAIStatus('Отправляю тестовый запрос…');try{const r=await askAI('Ответь одним коротким предложением: соединение работает.');setAIStatus('✓ ИИ работает. Ответ: '+r.text,'good');}catch(e){setAIStatus('Ошибка подключения: '+e.message,'warn');}finally{setBusy(b,false);}});
+$('savedNotes').value=localStorage.getItem('myday-study-notes')||'';renderNotesLibrary();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
