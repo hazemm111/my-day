@@ -173,7 +173,7 @@ function tick(){
  else $('leaveLabel').textContent='Время выхода рассчитается после геолокации';
 }
 setInterval(tick,1000);tick();
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));['home','schedule','homework','stops','settings'].forEach(t=>$(t+'Panel').classList.toggle('on',t===b.dataset.tab));}));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{const tab=b.dataset.tab;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main > section.panel').forEach(panel=>panel.classList.toggle('on',panel.id===tab+'Panel'));}));
 function dist(a,b){const R=6371000,rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),q=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(q));}
 function coords(el){if(el.type==='node')return {lat:el.lat,lon:el.lon};if(el.center)return {lat:el.center.lat,lon:el.center.lon};return null;}
 function stopName(tags){return tags.name||tags['name:ru']||tags.ref||({bus_stop:'Автобусная остановка',platform:'Остановка транспорта',tram_stop:'Трамвайная остановка'}[tags.highway]||'Остановка общественного транспорта');}
