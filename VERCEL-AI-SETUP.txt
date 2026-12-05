@@ -1,0 +1,19 @@
+MY DAY — подключение ИИ через Vercel
+
+1. Открой https://vercel.com и войди через аккаунт GitHub (с помощью родителя/опекуна).
+2. Нажми Add New → Project и импортируй hazemm111/my-day.
+3. Оставь Framework Preset = Other, Root Directory = ./, Build Command пустым, Output Directory пустым. Нажми Deploy.
+4. После первого развёртывания открой Project → Settings → Environment Variables.
+5. Добавь переменную:
+   Name: GEMINI_API_KEY
+   Value: API-ключ Gemini (полученный и настроенный с помощью взрослого)
+   Type: Secret
+   Environment: Production (можно также Preview).
+6. Нажми Save, затем Deployments → Redeploy для последнего Production deployment.
+7. Открой домен проекта Vercel, перейди в MY DAY → Учёба → Подключение ИИ → Проверить соединение.
+
+Дополнительно:
+- Не вставляй ключ в index.html, GitHub, сообщения или публичные чаты.
+- При желании можно задать GEMINI_MODEL=gemini-3.8-flash. Это значение уже используется по умолчанию.
+- Если сайт раньше был на GitHub Pages, для работающего ИИ открывай домен Vercel: GitHub Pages не запускает функцию /api/ai.
+- API-запросы ограничены по частоте на экземпляр функции; для публичного большого проекта понадобится отдельный устойчивый rate limit.
